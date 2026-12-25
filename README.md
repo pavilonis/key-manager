@@ -1,10 +1,51 @@
+# Key Manager
+
 ## Windows installation
 
-Java 11 runtime containing JavaFX classes is needed for running this JavaFX app.  
-The easiest way is to use Liberica 11 JRE **full** version, e.g. [Liberica Full JRE 11.0.12+7 x86 64 bit](https://download.bell-sw.com/java/11.0.12+7/bellsoft-jre11.0.12+7-windows-amd64-full.msi)
+Install a standard 64-bit Java 25 runtime for Windows. JavaFX is supplied by the
+application package; a Java runtime with JavaFX bundled is no longer required.
 
-After installing Java create a directory anywhere (e.g. C:\Users\<username>\key-manager).  
-Download [application *.jar file](https://github.com/pavilonis/key-manager/releases) and [app.properties](app.properties) configuration (update with your values) into created directory.  
+Create an application directory (for example, `C:\Users\<username>\key-manager`).
+Place the [application JAR](https://github.com/pavilonis/key-manager/releases)
+built for your platform and [app.properties](app.properties) in that directory.
+Update the configuration with your local settings.
 
-Create a shortcut to *.jar file and place it to windows startup directory.  
-You can find startup directory by going to Start -> Run and executing command `shell:startup`)
+From a terminal in the application directory, run:
+
+```powershell
+java --enable-native-access=ALL-UNNAMED -jar key-manager-1.8.jar
+```
+
+The native-access option permits the JavaFX and serial-port libraries to load
+their native code without Java 25's access warning.
+
+For startup after login, create a shortcut to the command above with the
+application directory as its working directory. Place it in the Windows startup
+directory (open Start → Run and enter `shell:startup`).
+
+## Development
+
+Use JDK 25 and Maven 3.9 or newer. Confirm Maven is using Java 25:
+
+```sh
+mvn --version
+mvn clean verify
+```
+
+Maven supplies JavaFX controls, media and Swing integration, including the native
+libraries for the build platform. Build on Windows for a Windows deployment;
+a JAR built for Linux or macOS will not contain the correct native libraries.
+
+To start the application from the project directory containing `app.properties`:
+
+```sh
+mvn spring-boot:run
+```
+
+For direct IDE execution, use main class `lt.pavilonis.keymanager.Spring`,
+JDK 25, VM option `--enable-native-access=ALL-UNNAMED`, and the project
+directory as the working directory.
+
+The desktop application requires a display, a configured REST service and the
+serial scanner. Verify these on the actual deployment computer before replacing
+an existing working installation.

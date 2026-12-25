@@ -30,7 +30,7 @@ public class Spring {
       messages.setBasename("classpath:lang/messages");
       messages.setCacheSeconds(0);
       messages.setDefaultEncoding("UTF-8");
-      messages.setDefaultLocale(new Locale("lt"));
+      messages.setDefaultLocale(Locale.forLanguageTag("lt"));
       return messages;
    }
 

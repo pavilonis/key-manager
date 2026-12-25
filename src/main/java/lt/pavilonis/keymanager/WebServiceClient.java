@@ -15,7 +15,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.RequestEntity;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
+import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 import org.springframework.util.LinkedMultiValueMap;
@@ -148,7 +148,7 @@ public class WebServiceClient {
 
    private <T> void request(URI uri, HttpMethod requestMethod, Class<T> responseType,
                             Consumer<T> consumer, Consumer<Exception> exceptionConsumer) {
-      RequestEntity<T> request = new RequestEntity<>(null, requestMethod, uri);
+      RequestEntity<Void> request = RequestEntity.method(requestMethod, uri).build();
       request(request, responseType, consumer, exceptionConsumer);
    }
 
@@ -170,7 +170,7 @@ public class WebServiceClient {
       });
    }
 
-   private RestTemplate createRestTemplate(String username, String password) {
+   static RestTemplate createRestTemplate(String username, String password) {
       var rest = new RestTemplate();
       rest.setInterceptors(List.of((request, body, execution) -> {
          HttpHeaders headers = request.getHeaders();
@@ -178,7 +178,7 @@ public class WebServiceClient {
          headers.setAccept(singletonList(APPLICATION_JSON));
          return execution.execute(request, body);
       }));
-      rest.setMessageConverters(List.of(new MappingJackson2HttpMessageConverter()));
+      rest.setMessageConverters(List.of(new JacksonJsonHttpMessageConverter()));
       return rest;
    }
 
