@@ -5,7 +5,7 @@ import javafx.collections.ObservableList;
 import javafx.scene.control.ListView;
 import lombok.extern.slf4j.Slf4j;
 import lt.pavilonis.keymanager.MessageSourceAdapter;
-import lt.pavilonis.keymanager.Spring;
+import lt.pavilonis.keymanager.KeyManagerApplication;
 import lt.pavilonis.keymanager.util.TimeUtils;
 import lt.pavilonis.keymanager.WebServiceClient;
 import lt.pavilonis.keymanager.ui.NotificationDisplay;
@@ -22,8 +22,8 @@ import static javafx.collections.FXCollections.synchronizedObservableList;
 public class ScanLogKeyList extends ListView<ScanLogKeyListElement> {
 
    private final ObservableList<ScanLogKeyListElement> container = synchronizedObservableList(observableArrayList());
-   private final WebServiceClient webServiceClient = Spring.getBean(WebServiceClient.class);
-   private final MessageSourceAdapter messages = Spring.getBean(MessageSourceAdapter.class);
+   private final WebServiceClient webServiceClient = KeyManagerApplication.getBean(WebServiceClient.class);
+   private final MessageSourceAdapter messages = KeyManagerApplication.getBean(MessageSourceAdapter.class);
    private final NotificationDisplay notifications;
 
    public ScanLogKeyList(NotificationDisplay notifications) {

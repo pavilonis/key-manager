@@ -5,7 +5,7 @@ import javafx.geometry.Insets;
 import javafx.scene.control.Tab;
 import javafx.scene.layout.BorderPane;
 import lt.pavilonis.keymanager.MessageSourceAdapter;
-import lt.pavilonis.keymanager.Spring;
+import lt.pavilonis.keymanager.KeyManagerApplication;
 import lt.pavilonis.keymanager.WebServiceClient;
 import lt.pavilonis.keymanager.ui.AbstractFilterPanel;
 import lt.pavilonis.keymanager.ui.AbstractTab;
@@ -20,8 +20,8 @@ import java.util.List;
 public class KeyLogTab extends AbstractTab<Key, KeyLogFilter> {
 
    private static final Logger LOGGER = LoggerFactory.getLogger(KeyLogTab.class);
-   private final WebServiceClient webServiceClient = Spring.getBean(WebServiceClient.class);
-   private final MessageSourceAdapter messages = Spring.getBean(MessageSourceAdapter.class);
+   private final WebServiceClient webServiceClient = KeyManagerApplication.getBean(WebServiceClient.class);
+   private final MessageSourceAdapter messages = KeyManagerApplication.getBean(MessageSourceAdapter.class);
 
    public KeyLogTab(NotificationDisplay notifications) {
       super(notifications);

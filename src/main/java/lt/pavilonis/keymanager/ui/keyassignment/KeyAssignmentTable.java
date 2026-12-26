@@ -9,7 +9,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import lt.pavilonis.keymanager.MessageSourceAdapter;
-import lt.pavilonis.keymanager.Spring;
+import lt.pavilonis.keymanager.KeyManagerApplication;
 import lt.pavilonis.keymanager.User;
 import lt.pavilonis.keymanager.WebServiceClient;
 import lt.pavilonis.keymanager.ui.AbstractTable;
@@ -29,12 +29,12 @@ public class KeyAssignmentTable extends AbstractTable<Key> {
 
    private static final Logger LOGGER = LoggerFactory.getLogger(KeyAssignmentTable.class);
    private static final DateTimeFormatter DATE_TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd  HH:mm");
-   private final WebServiceClient webServiceClient = Spring.getBean(WebServiceClient.class);
+   private final WebServiceClient webServiceClient = KeyManagerApplication.getBean(WebServiceClient.class);
 
    public KeyAssignmentTable() {
       this.setItems(getContainer());
 
-      MessageSourceAdapter messages = Spring.getBean(MessageSourceAdapter.class);
+      MessageSourceAdapter messages = KeyManagerApplication.getBean(MessageSourceAdapter.class);
       var keyNumberColumn = new TableColumn<Key, Integer>(messages.get(this, "keyNumber"));
       keyNumberColumn.setMinWidth(120);
       keyNumberColumn.setMaxWidth(120);

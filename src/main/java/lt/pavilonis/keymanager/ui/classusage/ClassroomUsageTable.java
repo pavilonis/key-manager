@@ -5,7 +5,7 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import lt.pavilonis.keymanager.MessageSourceAdapter;
-import lt.pavilonis.keymanager.Spring;
+import lt.pavilonis.keymanager.KeyManagerApplication;
 import lt.pavilonis.keymanager.ui.AbstractTable;
 
 import java.time.format.DateTimeFormatter;
@@ -17,7 +17,7 @@ import static java.util.Comparator.naturalOrder;
 final class ClassroomUsageTable extends AbstractTable<ScanLogBrief> {
 
    private static final DateTimeFormatter DATE_TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd  HH:mm");
-   private final MessageSourceAdapter messages = Spring.getBean(MessageSourceAdapter.class);
+   private final MessageSourceAdapter messages = KeyManagerApplication.getBean(MessageSourceAdapter.class);
 
    public ClassroomUsageTable() {
       this.setItems(getContainer());

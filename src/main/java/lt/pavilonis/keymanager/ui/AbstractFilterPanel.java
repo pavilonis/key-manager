@@ -8,13 +8,13 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import lt.pavilonis.keymanager.MessageSourceAdapter;
-import lt.pavilonis.keymanager.Spring;
+import lt.pavilonis.keymanager.KeyManagerApplication;
 
 import java.util.List;
 
 public abstract class AbstractFilterPanel<T> extends HBox {
 
-   protected final MessageSourceAdapter messages = Spring.getBean(MessageSourceAdapter.class);
+   protected final MessageSourceAdapter messages = KeyManagerApplication.getBean(MessageSourceAdapter.class);
    protected final Button searchButton;
 
    public AbstractFilterPanel() {

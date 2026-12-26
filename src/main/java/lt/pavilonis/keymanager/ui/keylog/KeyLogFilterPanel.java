@@ -13,7 +13,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.util.StringConverter;
 import lt.pavilonis.keymanager.MessageSourceAdapter;
-import lt.pavilonis.keymanager.Spring;
+import lt.pavilonis.keymanager.KeyManagerApplication;
 import lt.pavilonis.keymanager.ui.AbstractFilterPanel;
 
 import java.time.LocalDate;
@@ -57,7 +57,7 @@ final class KeyLogFilterPanel extends AbstractFilterPanel<KeyLogFilter> {
 
    @Override
    public List<Node> getPanelElements() {
-      MessageSourceAdapter messages = Spring.getBean(MessageSourceAdapter.class);
+      MessageSourceAdapter messages = KeyManagerApplication.getBean(MessageSourceAdapter.class);
       actionComboBox = createActionCombo(messages);
 
       periodStart = new DatePicker();

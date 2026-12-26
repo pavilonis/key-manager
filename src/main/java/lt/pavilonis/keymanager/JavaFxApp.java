@@ -17,6 +17,10 @@ import lt.pavilonis.keymanager.ui.scanlog.ScanLogKeyList;
 import lt.pavilonis.keymanager.ui.scanlog.ScanLogList;
 import lt.pavilonis.keymanager.ui.scanlog.ScanLogTab;
 
+/**
+ * Start the app from {@link KeyManagerApplication#main(String[])}.
+ * It initializes Spring Boot and then launches the JavaFX UI automatically.
+ */
 @Slf4j
 public final class JavaFxApp extends Application {
 
@@ -27,7 +31,7 @@ public final class JavaFxApp extends Application {
          var notifications = new NotificationDisplay(stackPane);
 
          ScanLogTab scanLogTab = createScanLogTab(notifications);
-         new SerialPortListener(Spring.getStringProperty("scanner.port.name"), scanLogTab);
+         new SerialPortListener(KeyManagerApplication.getStringProperty("scanner.port.name"), scanLogTab);
 
          var tabPane = new TabPane(
                scanLogTab,

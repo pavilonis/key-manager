@@ -4,7 +4,7 @@ import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.scene.layout.BorderPane;
 import lt.pavilonis.keymanager.MessageSourceAdapter;
-import lt.pavilonis.keymanager.Spring;
+import lt.pavilonis.keymanager.KeyManagerApplication;
 import lt.pavilonis.keymanager.WebServiceClient;
 import lt.pavilonis.keymanager.ui.AbstractTab;
 import lt.pavilonis.keymanager.ui.AbstractTable;
@@ -22,10 +22,10 @@ import static java.util.stream.Collectors.toList;
 public class ClassroomUsageTabPupils extends AbstractTab<ScanLogBrief, ClassroomUsageFilter> {
 
    private static final Logger LOGGER = LoggerFactory.getLogger(ClassroomUsageTabPupils.class);
-   private final WebServiceClient webServiceClient = Spring.getBean(WebServiceClient.class);
-   private final MessageSourceAdapter messages = Spring.getBean(MessageSourceAdapter.class);
+   private final WebServiceClient webServiceClient = KeyManagerApplication.getBean(WebServiceClient.class);
+   private final MessageSourceAdapter messages = KeyManagerApplication.getBean(MessageSourceAdapter.class);
    private final Set<String> pupilGroupExclusions =
-         Set.of(Spring.getStringProperty("classroomUsage.pupils.groupExclusionList", String[].class));
+         Set.of(KeyManagerApplication.getStringProperty("classroomUsage.pupils.groupExclusionList", String[].class));
 
    public ClassroomUsageTabPupils(NotificationDisplay notifications) {
       super(notifications);

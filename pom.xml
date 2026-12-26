@@ -79,7 +79,7 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-maven-plugin</artifactId>
             <configuration>
-               <mainClass>lt.pavilonis.keymanager.Spring</mainClass>
+               <mainClass>lt.pavilonis.keymanager.KeyManagerApplication</mainClass>
                <jvmArguments>--enable-native-access=ALL-UNNAMED</jvmArguments>
             </configuration>
             <executions>

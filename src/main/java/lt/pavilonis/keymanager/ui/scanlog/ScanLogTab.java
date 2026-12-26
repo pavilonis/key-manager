@@ -9,7 +9,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
 import lt.pavilonis.keymanager.MessageSourceAdapter;
-import lt.pavilonis.keymanager.Spring;
+import lt.pavilonis.keymanager.KeyManagerApplication;
 import lt.pavilonis.keymanager.WebServiceClient;
 import lt.pavilonis.keymanager.ui.Footer;
 import lt.pavilonis.keymanager.ui.NotificationDisplay;
@@ -24,8 +24,8 @@ import static lt.pavilonis.keymanager.ui.NotificationDisplay.UNKNOWN_USER;
 
 public class ScanLogTab extends Tab implements Consumer<String> {
 
-   private final WebServiceClient webServiceClient = Spring.getBean(WebServiceClient.class);
-   private final MessageSourceAdapter messages = Spring.getBean(MessageSourceAdapter.class);
+   private final WebServiceClient webServiceClient = KeyManagerApplication.getBean(WebServiceClient.class);
+   private final MessageSourceAdapter messages = KeyManagerApplication.getBean(MessageSourceAdapter.class);
    private final ScanLogList scanLogList;
    private final NotificationDisplay notifications;
 

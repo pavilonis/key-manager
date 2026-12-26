@@ -5,7 +5,7 @@ import javafx.geometry.Insets;
 import javafx.scene.layout.BorderPane;
 import lombok.extern.slf4j.Slf4j;
 import lt.pavilonis.keymanager.MessageSourceAdapter;
-import lt.pavilonis.keymanager.Spring;
+import lt.pavilonis.keymanager.KeyManagerApplication;
 import lt.pavilonis.keymanager.WebServiceClient;
 import lt.pavilonis.keymanager.ui.AbstractFilterPanel;
 import lt.pavilonis.keymanager.ui.AbstractTab;
@@ -25,8 +25,8 @@ import static lt.pavilonis.keymanager.util.TimeUtils.duration;
 @Slf4j
 public class KeyAssignmentTab extends AbstractTab<Key, KeyAssignmentFilter> {
 
-   private final WebServiceClient webServiceClient = Spring.getBean(WebServiceClient.class);
-   private final MessageSourceAdapter messages = Spring.getBean(MessageSourceAdapter.class);
+   private final WebServiceClient webServiceClient = KeyManagerApplication.getBean(WebServiceClient.class);
+   private final MessageSourceAdapter messages = KeyManagerApplication.getBean(MessageSourceAdapter.class);
 
    public KeyAssignmentTab(NotificationDisplay notifications) {
       super(notifications);

@@ -42,7 +42,7 @@ To start the application from the project directory containing `app.properties`:
 mvn spring-boot:run
 ```
 
-For direct IDE execution, use main class `lt.pavilonis.keymanager.Spring`,
+For direct IDE execution, use main class `lt.pavilonis.keymanager.KeyManagerApplication`,
 JDK 25, VM option `--enable-native-access=ALL-UNNAMED`, and the project
 directory as the working directory.
 

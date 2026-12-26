@@ -3,7 +3,7 @@ package lt.pavilonis.keymanager.ui;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
-import lt.pavilonis.keymanager.Spring;
+import lt.pavilonis.keymanager.KeyManagerApplication;
 import org.springframework.boot.info.BuildProperties;
 import org.springframework.context.MessageSource;
 
@@ -18,8 +18,8 @@ public class Footer extends HBox {
    }
 
    private Label createVersionLabel() {
-      BuildProperties buildProperties = Spring.getBean(BuildProperties.class);
-      MessageSource messages = Spring.getBean(MessageSource.class);
+      BuildProperties buildProperties = KeyManagerApplication.getBean(BuildProperties.class);
+      MessageSource messages = KeyManagerApplication.getBean(MessageSource.class);
 
       Object[] messageParams =
             {buildProperties.getVersion(), LocalDate.ofInstant(buildProperties.getTime(), ZoneId.systemDefault())};

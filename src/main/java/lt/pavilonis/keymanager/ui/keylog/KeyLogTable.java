@@ -8,7 +8,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import lt.pavilonis.keymanager.MessageSourceAdapter;
-import lt.pavilonis.keymanager.Spring;
+import lt.pavilonis.keymanager.KeyManagerApplication;
 import lt.pavilonis.keymanager.User;
 import lt.pavilonis.keymanager.ui.AbstractTable;
 import org.springframework.util.StringUtils;
@@ -28,7 +28,7 @@ public final class KeyLogTable extends AbstractTable<Key> {
    public KeyLogTable() {
       setItems(getContainer());
 
-      MessageSourceAdapter messages = Spring.getBean(MessageSourceAdapter.class);
+      MessageSourceAdapter messages = KeyManagerApplication.getBean(MessageSourceAdapter.class);
       var keyNumberColumn = new TableColumn<Key, Integer>(messages.get(this, ("keyNumber")));
       keyNumberColumn.setMinWidth(120);
       keyNumberColumn.setMaxWidth(120);

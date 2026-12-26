@@ -14,12 +14,12 @@ import java.util.Locale;
 @SpringBootApplication
 @EnableScheduling
 @PropertySource({"file:app.properties"})
-public class Spring {
+public class KeyManagerApplication {
 
    public static ConfigurableApplicationContext CONTEXT;
 
    public static void main(String[] args) {
-      CONTEXT = SpringApplication.run(Spring.class, args);
+      CONTEXT = SpringApplication.run(KeyManagerApplication.class, args);
       JavaFxApp.launch(JavaFxApp.class);
    }
 

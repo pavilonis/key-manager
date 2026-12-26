@@ -12,7 +12,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import lt.pavilonis.keymanager.MessageSourceAdapter;
-import lt.pavilonis.keymanager.Spring;
+import lt.pavilonis.keymanager.KeyManagerApplication;
 import org.springframework.util.StringUtils;
 
 public class UserCreationForm extends BorderPane {
@@ -20,7 +20,7 @@ public class UserCreationForm extends BorderPane {
    private static final int SPACING = 10;
    private static final Font DEFAULT_FONT = Font.font(null, FontWeight.SEMI_BOLD, 18);
    private static final Insets PADDING = new Insets(32);
-   private final MessageSourceAdapter messages = Spring.getBean(MessageSourceAdapter.class);
+   private final MessageSourceAdapter messages = KeyManagerApplication.getBean(MessageSourceAdapter.class);
    private final TextField fieldName = new TextField();
    private final TextField fieldRole = new TextField();
    private final TextField fieldGroup = new TextField();

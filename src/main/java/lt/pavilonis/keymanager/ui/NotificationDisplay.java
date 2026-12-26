@@ -9,7 +9,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
 import lt.pavilonis.keymanager.MessageSourceAdapter;
-import lt.pavilonis.keymanager.Spring;
+import lt.pavilonis.keymanager.KeyManagerApplication;
 import lt.pavilonis.keymanager.ui.scanlog.UserCreationForm;
 import lt.pavilonis.keymanager.util.ClipboardUtils;
 import org.springframework.util.StringUtils;
@@ -21,7 +21,7 @@ public class NotificationDisplay {
    // This constant should match same constant on server side
    public static final String UNKNOWN_USER = "Unknown user";
    private static final double POPUP_RATIO = 0.7;
-   private final MessageSourceAdapter messages = Spring.getBean(MessageSourceAdapter.class);
+   private final MessageSourceAdapter messages = KeyManagerApplication.getBean(MessageSourceAdapter.class);
    private final StackPane rootStackPane;
 
    public NotificationDisplay(StackPane rootStackPane) {
