@@ -2,8 +2,8 @@
 
 ## Windows installation
 
-Install a standard 64-bit Java 25 runtime for Windows. JavaFX is supplied by the
-application package; a Java runtime with JavaFX bundled is no longer required.
+Install a standard 64-bit Java 25 runtime for Windows. The application package
+includes JavaFX.
 
 Create an application directory (for example, `C:\Users\<username>\key-manager`).
 Place the [application JAR](https://github.com/pavilonis/key-manager/releases)
